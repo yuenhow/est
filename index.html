@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Storage Technologies Sdn Bhd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --bg2: #0f1a14;
+    --bg3: #131f17;
+    --green: #2dff8c;
+    --green-dim: #1a9954;
+    --green-muted: rgba(45,255,140,0.12);
+    --slate: #8fada0;
+    --white: #e8f0eb;
+    --off: #c2d4c9;
+    --border: rgba(45,255,140,0.18);
+    --border2: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--off);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border2);
+    backdrop-filter: blur(20px);
+    background: rgba(10,15,13,0.82);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 20px; height: 20px; }
+
+  .logo-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    display: block;
+    color: var(--green);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    font-weight: 400;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: #020905 !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.05em !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: #020905 !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 70% at 70% 50%, rgba(45,255,140,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(45,255,140,0.04) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(45,255,140,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,255,140,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green-muted);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--slate);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #020905;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .battery-diagram {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .battery-diagram svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 40px rgba(45,255,140,0.15));
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--bg2);
+    border-top: 1px solid var(--border2);
+    border-bottom: 1px solid var(--border2);
+    padding: 2rem 4rem;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-right: 1px solid var(--border2);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--green);
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+
+  h2 em { font-style: italic; color: var(--green); }
+
+  .section-sub {
+    color: var(--slate);
+    font-size: 1rem;
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+    line-height: 1.75;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--off);
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+
+  .license-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .license-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .doe-badge {
+    background: var(--green);
+    color: #020905;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .license-title {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 0.95rem;
+  }
+
+  .license-detail {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .license-detail strong {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* PROCESS */
+  .process-section { background: var(--bg2); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--green), rgba(45,255,140,0.2), var(--green));
+  }
+
+  .process-step {
+    padding: 0 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 50px; height: 50px;
+    background: var(--bg);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--green);
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 2.2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover {
+    border-color: var(--border);
+    transform: translateY(-4px);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--green-muted);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    color: var(--green);
+  }
+
+  .service-title {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* WHY US */
+  .why-section { background: var(--bg3); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 2rem; }
+
+  .why-feature {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .why-feature:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .why-icon {
+    width: 42px; height: 42px;
+    flex-shrink: 0;
+    background: var(--green-muted);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+  }
+
+  .why-content h3 {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .why-content p {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ENVIRONMENTAL */
+  .env-visual {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .env-circle {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) 0% 72%, rgba(45,255,140,0.15) 72% 100%);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .env-circle-inner {
+    width: 150px; height: 150px;
+    background: var(--bg2);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  .env-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .env-pct-label {
+    font-size: 0.7rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+  }
+
+  .env-caption {
+    font-size: 0.82rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--bg); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.8rem; }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+    background: var(--green-muted);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    color: var(--slate);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-val {
+    color: var(--white);
+    font-size: 0.92rem;
+  }
+
+  .contact-form {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+
+  .form-group { margin-bottom: 1.3rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--slate);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green);
+  }
+
+  .form-group select option { background: var(--bg); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border2);
+    padding: 3rem 4rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border2);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: var(--slate);
+    margin-top: 1rem;
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-col a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--green); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+
+  .reg-badge {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .reg-tag {
+    background: var(--green-muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--green);
+    letter-spacing: 0.08em;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .stats-bar { padding: 2rem 1.5rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+
+    .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { order: -1; }
+    .about-grid,
+    .why-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border2); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="6" width="12" height="9" rx="1.5" stroke="#020905" stroke-width="1.5"/>
+        <rect x="15" y="9" width="2.5" height="3" rx="0.75" fill="#020905"/>
+        <path d="M10 8.5L8 11h3.5L9.5 13.5" stroke="#020905" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      EST SDN BHD
+      <span>ENERGY STORAGE TECHNOLOGIES</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        DOE Licensed · SW103 Certified
+      </div>
+      <h1>Giving Batteries a <em>Second Life</em></h1>
+      <p class="hero-desc">
+        Malaysia's licensed battery recycling and second-life energy storage specialist. We collect, assess, and repurpose used batteries — reducing landfill waste and powering a circular economy.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request Collection</a>
+        <a href="#process" class="btn-outline">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="battery-diagram">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer glow ring -->
+          <circle cx="200" cy="200" r="175" fill="none" stroke="rgba(45,255,140,0.08)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="155" fill="none" stroke="rgba(45,255,140,0.1)" stroke-width="1" stroke-dasharray="8 4"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(45,255,140,0.15)" stroke-width="1.5"/>
+
+          <!-- Rotating dashes -->
+          <circle cx="200" cy="200" r="142" fill="none" stroke="rgba(45,255,140,0.06)" stroke-width="10" stroke-dasharray="2 10">
+            <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="20s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Center battery body -->
+          <rect x="130" y="150" width="115" height="80" rx="10" fill="#0f1a14" stroke="rgba(45,255,140,0.5)" stroke-width="2"/>
+          <rect x="245" y="168" width="14" height="44" rx="4" fill="none" stroke="rgba(45,255,140,0.4)" stroke-width="1.5"/>
+
+          <!-- Battery fill -->
+          <rect x="135" y="155" width="75" height="70" rx="7" fill="rgba(45,255,140,0.18)"/>
+          <rect x="135" y="155" width="75" height="70" rx="7" fill="url(#battFill)"/>
+
+          <defs>
+            <linearGradient id="battFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(45,255,140,0.35)"/>
+              <stop offset="100%" stop-color="rgba(45,255,140,0.05)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Lightning bolt -->
+          <path d="M198 165L186 190h13L187 215" stroke="#2dff8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- Orbit nodes -->
+          <circle cx="200" cy="70" r="8" fill="#2dff8c" opacity="0.9"/>
+          <text x="215" y="75" fill="#2dff8c" font-family="Space Mono" font-size="9" opacity="0.8">COLLECT</text>
+
+          <circle cx="330" cy="200" r="8" fill="#2dff8c" opacity="0.9"/>
+          <text x="343" y="204" fill="#2dff8c" font-family="Space Mono" font-size="9" opacity="0.8">TEST</text>
+
+          <circle cx="70" cy="200" r="8" fill="#2dff8c" opacity="0.9"/>
+          <text x="20" y="196" fill="#2dff8c" font-family="Space Mono" font-size="9" opacity="0.8" text-anchor="middle">SORT</text>
+          <text x="38" y="207" fill="#2dff8c" font-family="Space Mono" font-size="9" opacity="0.8" text-anchor="middle">&amp; GRADE</text>
+
+          <circle cx="200" cy="330" r="8" fill="#2dff8c" opacity="0.9"/>
+          <text x="215" y="334" fill="#2dff8c" font-family="Space Mono" font-size="9" opacity="0.8">REPURPOSE</text>
+
+          <!-- Connector lines -->
+          <line x1="200" y1="78" x2="200" y2="150" stroke="rgba(45,255,140,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="322" y1="200" x2="245" y2="200" stroke="rgba(45,255,140,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="78" y1="200" x2="130" y2="200" stroke="rgba(45,255,140,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="200" y1="322" x2="200" y2="230" stroke="rgba(45,255,140,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">SW103</div>
+      <div class="stat-label">DOE Licensed Category</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">72%</div>
+      <div class="stat-label">Landfill Diversion Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2nd</div>
+      <div class="stat-label">Life Battery Applications</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">MY</div>
+      <div class="stat-label">Nationwide Collection</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <div class="section-tag">About EST</div>
+        <h2>Circular Economy for <em>Energy Storage</em></h2>
+        <p>Energy Storage Technologies Sdn Bhd (EST) is a Malaysian company at the forefront of sustainable battery management. We specialize in collecting used batteries from industries, EV manufacturers, and commercial users — then giving these cells a productive second life.</p>
+        <p>Our team of engineers assesses, grades, and repurposes battery packs for applications where reduced-capacity cells still deliver real value: from solar energy storage systems to industrial backup power.</p>
+        <p>Every battery we rescue from landfill is a step toward a cleaner Malaysia. EST is proud to operate under strict compliance with the Department of Environment's scheduling waste framework.</p>
+
+        <div class="license-card">
+          <div class="license-card-header">
+            <div class="doe-badge">DOE LICENSED</div>
+            <div class="license-title">Scheduled Waste License</div>
+          </div>
+          <div class="license-detail">
+            License Category: <strong>SW103</strong> — Used Lead Acid &amp; Lithium Batteries<br>
+            Issued by: <strong>Jabatan Alam Sekitar (Department of Environment), Malaysia</strong><br>
+            Activity: <strong>Collection, Transportation &amp; Recycling/Repurposing</strong>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in" style="transition-delay:0.15s">
+        <div class="env-visual">
+          <div class="env-circle">
+            <div class="env-circle-inner">
+              <div class="env-pct">72%</div>
+              <div class="env-pct-label">RECOVERED</div>
+            </div>
+          </div>
+          <p class="env-caption" style="margin-bottom:1.5rem">Cells that pass our grading process are repurposed into second-life battery systems — avoiding landfill entirely.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <div style="background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:0.8rem 1.2rem;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--green)">28%</div>
+              <div style="font-size:0.72rem;color:var(--slate)">Recycled for<br>raw materials</div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:0.8rem 1.2rem;text-align:center;">
+              <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--green)">0%</div>
+              <div style="font-size:0.72rem;color:var(--slate)">Sent to<br>landfill</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="section-inner">
+    <div class="section-tag">Our Process</div>
+    <h2>From Used Cell to <em>Second Life</em></h2>
+    <p class="section-sub">A rigorous four-stage process ensures every battery is handled safely, compliantly, and sustainably.</p>
+    <div class="process-steps">
+      <div class="process-step fade-in">
+        <div class="step-num">01</div>
+        <div class="step-title">Collection &amp; Transport</div>
+        <div class="step-desc">Scheduled pickup from your site using our licensed SW103 fleet. Full manifest documentation and chain-of-custody records provided for your DOE compliance.</div>
+      </div>
+      <div class="process-step fade-in" style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <div class="step-title">Assessment &amp; Grading</div>
+        <div class="step-desc">Each battery undergoes capacity testing, State-of-Health (SoH) analysis, and safety inspection at our processing facility. Cells are graded A, B, or C.</div>
+      </div>
+      <div class="process-step fade-in" style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <div class="step-title">Repurposing</div>
+        <div class="step-desc">Grade A &amp; B cells are repackaged into second-life battery systems — BESS for solar farms, telecom towers, UPS systems, and more.</div>
+      </div>
+      <div class="process-step fade-in" style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <div class="step-title">Responsible Recycling</div>
+        <div class="step-desc">Grade C cells and remaining materials are processed through certified downstream recyclers. Lithium, cobalt, and lead are recovered for reuse.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">Services</div>
+    <h2>What We <em>Offer</em></h2>
+    <p class="section-sub">End-to-end battery lifecycle solutions for businesses across Malaysia.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/>
+            <rect x="9" y="11" width="14" height="10" rx="2"/>
+            <path d="M13 16h1m4 0h1"/>
+          </svg>
+        </div>
+        <div class="service-title">Battery Collection</div>
+        <div class="service-desc">Scheduled or on-call collection of used EV batteries, industrial UPS cells, telecom batteries, and consumer battery packs. Full SW103 documentation included.</div>
+      </div>
+      <div class="service-card fade-in" style="transition-delay:0.1s">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="service-title">State-of-Health Testing</div>
+        <div class="service-desc">Comprehensive SoH, SoC, and capacity testing using specialized BMS diagnostic equipment. Receive a full condition report on your battery assets.</div>
+      </div>
+      <div class="service-card fade-in" style="transition-delay:0.2s">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 00-1-1.73L13 2.27a2 2 0 00-2 0L4 6.27A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div class="service-title">Second Life BESS</div>
+        <div class="service-desc">Repurposed battery energy storage systems for solar farms, commercial buildings, and industrial applications. Cost-effective alternative to new cells.</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="service-title">DOE Compliance Support</div>
+        <div class="service-desc">We handle all scheduled waste manifests, transfer documentation, and disposal certificates required under Malaysia's Environmental Quality Act.</div>
+      </div>
+      <div class="service-card fade-in" style="transition-delay:0.1s">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </div>
+        <div class="service-title">EV Battery Buyback</div>
+        <div class="service-desc">We purchase end-of-life EV battery packs from dealerships, fleet operators, and manufacturers. Get a valuation for your decommissioned battery assets.</div>
+      </div>
+      <div class="service-card fade-in" style="transition-delay:0.2s">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <div class="service-title">Corporate Recycling Program</div>
+        <div class="service-desc">Tailored battery recycling programs for manufacturers, data centres, and large facilities. Includes staff briefings, collection scheduling, and ESG reporting support.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why-section">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="fade-in">
+        <div class="section-tag">Why EST</div>
+        <h2>Licensed. Responsible. <em>Trusted.</em></h2>
+        <p style="color:var(--slate);margin-bottom:2rem;line-height:1.75;">We're not just a collector — we're a circular economy partner. Our compliance-first approach protects you and the environment.</p>
+        <a href="#contact" class="btn-primary">Partner With Us</a>
+      </div>
+      <div class="why-features fade-in" style="transition-delay:0.15s">
+        <div class="why-feature">
+          <div class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="why-content">
+            <h3>DOE SW103 Licensed</h3>
+            <p>Fully licensed by Malaysia's Department of Environment for scheduled waste handling. Your compliance is our responsibility.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="why-content">
+            <h3>Fast, Reliable Collection</h3>
+            <p>Flexible scheduling from one-off pickups to recurring contracts. We arrive on time with the right equipment.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <div class="why-content">
+            <h3>Full Documentation</h3>
+            <p>Every transfer includes complete scheduled waste manifests and disposal certificates you can present to auditors and regulators.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="why-content">
+            <h3>Zero Waste Goal</h3>
+            <p>Our circular approach maximizes repurposing and ensures responsible downstream recycling — with a commitment to zero landfill disposal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="section-tag">Contact</div>
+    <h2>Let's Talk <em>Batteries</em></h2>
+    <p class="section-sub">Whether you have a truckload of EV packs or a single industrial UPS to dispose of — we can help.</p>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">No 17, Jalan Juruukur U1/19,<br>Hicom Glenmarie Industrial Park,<br>40150 Shah Alam, Selangor</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 12.4 19.79 19.79 0 01.0 3.77 2 2 0 012 1.61h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.18a16 16 0 006 6l.76-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">JJ Wong &nbsp;019-264 9964</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f1989f979eb1949f9483968882859e83909694df929e9cdf9c88">[email&#160;protected]</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Business Hours</div>
+            <div class="contact-val">Monday – Friday, 8:30am – 5:30pm</div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-top:1rem;">
+          <div style="font-size:0.75rem;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;font-family:'Space Mono',monospace;">DOE License</div>
+          <div style="color:var(--white);font-weight:600;margin-bottom:0.3rem;">SW103 Scheduled Waste</div>
+          <div style="font-size:0.82rem;color:var(--slate);">Department of Environment Malaysia<br>Battery Recycling &amp; Recovery Authorization</div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-in" style="transition-delay:0.15s">
+        <h3 style="color:var(--white);font-size:1rem;font-weight:600;margin-bottom:1.5rem;">Send Us an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Ahmad bin Ibrahim">
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Company Sdn Bhd">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@company.com">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+60 1X-XXX XXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Battery Type</label>
+          <select>
+            <option value="">Select battery type...</option>
+            <option>EV / Electric Vehicle Battery Pack</option>
+            <option>Lead Acid (Industrial / UPS)</option>
+            <option>Lithium-Ion (Industrial)</option>
+            <option>Lithium-Ion (Consumer Electronics)</option>
+            <option>Telecom / Tower Batteries</option>
+            <option>Solar / BESS Batteries</option>
+            <option>Other / Mixed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Describe your battery disposal needs, estimated quantity, and location..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.9rem;" onclick="this.textContent='Enquiry Sent ✓';this.style.opacity='0.7'">
+          Submit Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="margin-bottom:0.5rem;display:inline-flex;">
+          <div class="logo-icon">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="6" width="12" height="9" rx="1.5" stroke="#020905" stroke-width="1.5"/>
+              <rect x="15" y="9" width="2.5" height="3" rx="0.75" fill="#020905"/>
+              <path d="M10 8.5L8 11h3.5L9.5 13.5" stroke="#020905" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text">EST SDN BHD<span>ENERGY STORAGE TECHNOLOGIES</span></div>
+        </a>
+        <p>Licensed battery recycling and second-life energy storage specialist in Malaysia. Committed to a circular economy and zero landfill.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Battery Collection</a></li>
+          <li><a href="#">SoH Testing</a></li>
+          <li><a href="#">Second Life BESS</a></li>
+          <li><a href="#">EV Battery Buyback</a></li>
+          <li><a href="#">Corporate Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About EST</a></li>
+          <li><a href="#">Our Process</a></li>
+          <li><a href="#">Compliance</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="#">DOE License</a></li>
+          <li><a href="#">SW103 Category</a></li>
+          <li><a href="#">Waste Manifest</a></li>
+          <li><a href="#">Disposal Certificate</a></li>
+          <li><a href="#">EQA 1974</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Energy Storage Technologies Sdn Bhd. All rights reserved.</div>
+      <div class="reg-badge">
+        <div class="reg-tag">DOE SW103</div>
+        <div class="reg-tag">SSM REGISTERED</div>
+        <div style="color:var(--slate);font-size:0.72rem;">Kuala Lumpur, Malaysia</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secti
